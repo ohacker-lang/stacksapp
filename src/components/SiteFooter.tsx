@@ -1,18 +1,12 @@
 import { Link } from "@tanstack/react-router";
-
-const LINKS = [
-  { to: "/privacy", label: "Privacy" }, { to: "/terms", label: "Terms" }, { to: "/affiliate", label: "Affiliate disclosure" },
-  { to: "/privacy-choices", label: "Privacy choices" }, { to: "/security", label: "Security" }, { to: "/support", label: "Support" },
-] as const;
+import logo from "@/assets/stacks-logo.png.asset.json";
 
 export function SiteFooter() {
   return (
-    <footer className="flex flex-col items-center gap-4 border-t border-border px-4 py-10 text-sm text-muted-foreground md:flex-row md:justify-between">
-      <Link to="/" className="font-display text-2xl font-black tracking-tighter text-foreground">Stacks</Link>
-      <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-        {LINKS.map((l) => <Link key={l.to} to={l.to} className="hover:text-foreground">{l.label}</Link>)}
-      </nav>
-      <span>© {new Date().getFullYear()} Stacks</span>
+    <footer className="overflow-hidden px-3 pb-3 pt-12">
+      <Link to="/" aria-label="Stacks home" className="block">
+        <img src={logo.url} alt="Stacks" className="mx-auto w-full max-w-[1800px]" />
+      </Link>
     </footer>
   );
 }

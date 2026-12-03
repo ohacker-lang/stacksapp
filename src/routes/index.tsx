@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Stacks — Save what catches your eye" },
-      { name: "description", content: "Save products and ideas from shopping sites, social apps, photos or barcodes, then make a shareable wishlist." },
+      { name: "description", content: "Save things from anywhere and make them into a shareable wishlist, or just keep them for inspo." },
       { property: "og:title", content: "Stacks — Save what catches your eye" },
       { property: "og:description", content: "Save products from anywhere into stacks and share your wishlist." },
       { property: "og:type", content: "website" },
@@ -43,7 +43,7 @@ function Cta({ children, big }: { children: React.ReactNode; big?: boolean }) {
       transition={spring}
       className={`gradient-ring inline-block rounded-full p-[3px] ${big ? "text-lg" : "text-sm"}`}
     >
-      <span className={`flex items-center gap-2 rounded-full bg-background font-semibold text-foreground ${big ? "px-8 py-4" : "px-4 py-2"}`}>
+      <span className={`flex items-center gap-2 whitespace-nowrap rounded-full bg-background font-semibold text-foreground ${big ? "px-8 py-4" : "px-3 py-2 text-xs sm:px-4 sm:text-sm"}`}>
         {children}
       </span>
     </MotionLink>
@@ -56,14 +56,14 @@ function Nav() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ ...spring, delay: 0.1 }}
-      className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(92%,640px)] items-center justify-between rounded-2xl bg-muted/90 px-4 py-2.5 backdrop-blur-md"
+      className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(94%,640px)] items-center justify-between rounded-2xl bg-muted/90 px-3 py-2.5 backdrop-blur-md sm:px-4"
     >
       <a href="/" className="flex items-center gap-2">
-        <img src={logo.url} alt="" className="h-8 w-auto" />
-        <span className="font-display text-2xl font-black leading-none tracking-tighter">Stacks</span>
+        <img src={logo.url} alt="" className="h-7 w-auto sm:h-8" />
+        <span className="font-display text-xl font-black leading-none tracking-tighter sm:text-2xl">Stacks</span>
       </a>
-      <div className="flex items-center gap-3">
-        <Link to="/explore" className="text-sm font-semibold hover:underline">Explore</Link>
+      <div className="flex items-center gap-2 sm:gap-3">
+        <Link to="/explore" className="text-xs font-semibold hover:underline sm:text-sm">Explore</Link>
         <Cta>Claim your username ↗</Cta>
       </div>
     </motion.header>
@@ -106,7 +106,7 @@ function Hero() {
           </h1>
         </div>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mx-auto mt-8 max-w-lg text-lg text-muted-foreground">
-          Save products and ideas from shopping sites, social apps, photos, or barcodes — then make a shareable wishlist or keep them for inspiration.
+          Save things from anywhere and make them into a shareable wishlist, or just keep them for inspo.
         </motion.p>
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring, delay: 0.8 }} className="mt-8">
           <Cta big>Claim your username ↗</Cta>
@@ -235,14 +235,14 @@ function Board() {
 }
 
 const STEPS = [
-  { t: "Save", d: "Grab products from any shop, social app, photo or barcode.", imgs: [cut["converse"], cut["sneakers"]], c: "bg-pop-electric text-background" },
-  { t: "Stack", d: "Sort what you find into boards that look like you.", imgs: [cut["cap-ny"], cut["perfume"], cut["football"]], c: "bg-pop-tangerine text-background" },
-  { t: "Share", d: "Send a wishlist link or keep it all for inspiration.", imgs: [cut["diet-coke"], cut["coke-cap"]], c: "bg-pop-forest text-background" },
+  { t: "Save", d: "Grab products from any shop, social app, photo or barcode.", imgs: [cut["converse"], cut["sneakers"]] },
+  { t: "Stack", d: "Sort what you find into boards that look like you.", imgs: [cut["cap-ny"], cut["perfume"], cut["football"]] },
+  { t: "Share", d: "Send a wishlist link or keep it all for inspiration.", imgs: [cut["diet-coke"], cut["coke-cap"]] },
 ];
 
 function How() {
   return (
-    <section className="px-4 py-24">
+    <section className="liquid-stage px-4 py-24">
       <h2 className="text-center font-display text-6xl font-black uppercase tracking-tighter leading-none md:text-8xl">How Stacks works</h2>
       <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
         {STEPS.map((s, i) => (
@@ -253,7 +253,7 @@ function How() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ type: "spring", stiffness: 100, damping: 14, delay: i * 0.1 }}
             whileHover={{ y: -10, rotate: i % 2 ? 1.5 : -1.5 }}
-            className={`overflow-hidden rounded-[2rem] ${s.c} p-8`}
+            className="liquid-glass overflow-hidden rounded-[2rem] p-8"
           >
             <div className="relative flex h-48 items-center justify-center">
               {s.imgs.map((im, k) => (

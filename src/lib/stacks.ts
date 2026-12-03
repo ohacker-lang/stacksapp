@@ -11,6 +11,11 @@ import green from "@/assets/beanie-green-stripe.webp.asset.json";
 import lilac from "@/assets/beanie-lilac-mountain.webp.asset.json";
 import coral from "@/assets/beanie-coral-wave.webp.asset.json";
 import avatar from "@/assets/alvin-yakatori-avatar.webp.asset.json";
+import juneAvatar from "@/assets/avatar-june.webp.asset.json";
+import theoAvatar from "@/assets/avatar-theo.webp.asset.json";
+import mayaAvatar from "@/assets/avatar-maya.webp.asset.json";
+import rioAvatar from "@/assets/avatar-rio.webp.asset.json";
+import sanaAvatar from "@/assets/avatar-sana.webp.asset.json";
 
 export type Profile = { name: string; handle: string; color: string; avatar?: string };
 export type Item = { name: string; brand: string; shop: string; img: string };
@@ -25,11 +30,11 @@ export function shuffle<T>(arr: T[]): T[] {
 const i = (name: string, brand: string, shop: string, img: string): Item => ({ name, brand, shop, img });
 export const PROFILES = {
   aliva: { name: "Aliva Yakatori", handle: "aliva", color: "var(--pop-pink)", avatar: avatar.url },
-  june: { name: "June Okafor", handle: "junebug", color: "var(--pop-tangerine)" },
-  theo: { name: "Theo Marchetti", handle: "theo.m", color: "var(--pop-electric)" },
-  maya: { name: "Maya Lindqvist", handle: "mayalind", color: "var(--pop-lime)" },
-  rio: { name: "Rio Castellanos", handle: "riocast", color: "var(--pop-forest)" },
-  sana: { name: "Sana Whitfield", handle: "sanaw", color: "var(--pop-yellow)" },
+  june: { name: "June Okafor", handle: "junebug", color: "var(--pop-tangerine)", avatar: juneAvatar.url },
+  theo: { name: "Theo Marchetti", handle: "theo.m", color: "var(--pop-electric)", avatar: theoAvatar.url },
+  maya: { name: "Maya Lindqvist", handle: "mayalind", color: "var(--pop-lime)", avatar: mayaAvatar.url },
+  rio: { name: "Rio Castellanos", handle: "riocast", color: "var(--pop-forest)", avatar: rioAvatar.url },
+  sana: { name: "Sana Whitfield", handle: "sanaw", color: "var(--pop-yellow)", avatar: sanaAvatar.url },
 } satisfies Record<string, Profile>;
 const P = PROFILES;
 

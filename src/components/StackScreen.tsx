@@ -4,7 +4,7 @@ import type { Stack, Item, Profile } from "@/lib/stacks";
 
 export function Avatar({ p, className = "h-7 w-7" }: { p: Profile; className?: string }) {
   return p.avatar
-    ? <img src={p.avatar} alt="" className={`${className} shrink-0 rounded-full object-cover`} />
+    ? <img src={p.avatar} alt={`${p.name}'s profile`} className={`${className} shrink-0 rounded-full object-cover`} />
     : <span style={{ background: p.color }} className={`${className} flex shrink-0 items-center justify-center rounded-full text-[0.7em] font-black text-foreground`}>{p.name.split(" ").map((w) => w[0]).join("")}</span>;
 }
 

@@ -47,11 +47,11 @@ function Explore() {
   const open = (stack: Stack, item: Item | null = null) => setView({ stack, item, key: Date.now() });
   return (
     <main className="min-h-screen bg-background font-sans text-foreground">
-      <header className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(92%,640px)] items-center justify-between rounded-2xl bg-muted/90 px-4 py-2.5 backdrop-blur-md">
-        <Link to="/" className="font-display text-2xl font-black tracking-tighter">Stacks</Link>
-        <div className="flex items-center gap-4">
-          <Link to="/explore" className="text-sm font-semibold underline">Explore</Link>
-          <Link to="/waitlist" className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background">Claim your username ↗</Link>
+      <header className="fixed inset-x-0 top-4 z-50 mx-auto flex w-[min(94%,640px)] items-center justify-between rounded-2xl bg-muted/90 px-3 py-2.5 backdrop-blur-md sm:px-4">
+        <Link to="/" className="font-display text-xl font-black tracking-tighter sm:text-2xl">Stacks</Link>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Link to="/explore" className="text-xs font-semibold underline sm:text-sm">Explore</Link>
+          <Link to="/waitlist" className="whitespace-nowrap rounded-full bg-foreground px-3 py-2 text-xs font-semibold text-background sm:px-4 sm:text-sm">Claim your username ↗</Link>
         </div>
       </header>
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-32 md:grid-cols-[minmax(0,1fr)_340px]">
