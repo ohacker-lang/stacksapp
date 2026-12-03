@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Landing page lives in src/routes/index.tsx; animations use framer-motion (springs, drag, scroll reveals) to match the ugly.cash-inspired feel.
+- Product cutouts and logo are Lovable Assets pointers in src/assets; waitlist CTA links to the existing stacks.spot/waitlist (no backend yet).

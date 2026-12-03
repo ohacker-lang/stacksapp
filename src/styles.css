@@ -154,3 +154,35 @@
     color: var(--color-foreground);
   }
 }
+
+/* Stacks brand (ugly.cash-inspired) */
+:root {
+  --background: oklch(0.975 0.004 90);
+  --foreground: oklch(0.13 0 0);
+  --primary: oklch(0.13 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.93 0.004 90);
+  --muted-foreground: oklch(0.45 0 0);
+  --card: oklch(1 0 0);
+  --pop-pink: oklch(0.68 0.29 340);
+  --pop-lime: oklch(0.88 0.23 128);
+  --pop-yellow: oklch(0.92 0.19 100);
+  --pop-blue: oklch(0.62 0.2 255);
+}
+@theme inline {
+  --color-pop-pink: var(--pop-pink);
+  --color-pop-lime: var(--pop-lime);
+  --color-pop-yellow: var(--pop-yellow);
+  --color-pop-blue: var(--pop-blue);
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+@utility gradient-ring {
+  background: conic-gradient(from var(--ang, 0deg), var(--pop-pink), var(--pop-yellow), var(--pop-lime), var(--pop-blue), var(--pop-pink));
+  animation: spin-ang 3s linear infinite;
+}
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin-ang { to { --ang: 360deg; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 30s linear infinite; }
