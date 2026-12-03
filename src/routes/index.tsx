@@ -1,18 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
+import type { MotionValue } from "framer-motion";
 import logo from "@/assets/stacks-logo.png.asset.json";
-import rust from "@/assets/beanie-rust-vintage.webp.asset.json";
-import lamp from "@/assets/orange-lamp.png.asset.json";
-import blue from "@/assets/beanie-blue-logo.webp.asset.json";
-import cap from "@/assets/ramblin-cap.webp.asset.json";
-import bird from "@/assets/beanie-burgundy-bird.webp.asset.json";
-import samba from "@/assets/samba-shoe.webp.asset.json";
-import green from "@/assets/beanie-green-stripe.webp.asset.json";
-import coffee from "@/assets/coffee-machine.webp.asset.json";
-import lilac from "@/assets/beanie-lilac-mountain.webp.asset.json";
-import coral from "@/assets/beanie-coral-wave.webp.asset.json";
-import avatar from "@/assets/alvin-yakatori-avatar.webp.asset.json";
+import { Link } from "@tanstack/react-router";
+import { cut, STACKS } from "@/lib/stacks";
+import { StackScreen } from "@/components/StackScreen";
+import { CursorTrail } from "@/components/CursorTrail";
 
 const WAITLIST = "https://stacks.spot/waitlist";
 
@@ -58,9 +52,12 @@ function Nav() {
     >
       <a href="/" className="flex items-center gap-2">
         <img src={logo.url} alt="" className="h-8 w-auto" />
-        <span className="font-display text-3xl uppercase leading-none tracking-tight">Stacks</span>
+        <span className="font-display text-2xl font-black leading-none tracking-tighter">Stacks</span>
       </a>
-      <Cta>Claim your username ↗</Cta>
+      <div className="flex items-center gap-3">
+        <Link to="/explore" className="text-sm font-semibold hover:underline">Explore</Link>
+        <Cta>Claim your username ↗</Cta>
+      </div>
     </motion.header>
   );
 }
@@ -83,93 +80,79 @@ function Sticker({ src, className, rotate, delay }: { src: string; className: st
 }
 
 function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -160]);
   const words = ["SAVE WHAT", "CATCHES", "YOUR EYE."];
   return (
-    <section ref={ref} className="relative overflow-hidden px-4 pt-32 pb-10 text-center">
-      <div className="relative mx-auto max-w-6xl">
-        <Sticker src={rust.url} rotate={-12} delay={0.6} className="left-[2%] top-[4%] w-24 md:w-40" />
-        <Sticker src={samba.url} rotate={10} delay={0.75} className="right-[0%] top-[38%] w-32 md:w-60" />
-        <Sticker src={lamp.url} rotate={6} delay={0.9} className="left-[4%] bottom-[2%] w-20 md:w-32" />
-        <Sticker src={cap.url} rotate={-8} delay={1.05} className="right-[6%] -top-[2%] w-24 md:w-44" />
-        <h1 className="font-display text-[17vw] uppercase leading-[0.86] tracking-tight md:text-[10.5rem]">
-          {words.map((w, i) => (
-            <motion.span
-              key={w}
-              className="block"
-              initial={{ y: 120, opacity: 0, scale: 0.9 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 + i * 0.12 }}
-            >
-              {w}
-            </motion.span>
-          ))}
-        </h1>
+    <CursorTrail>
+      <section className="relative overflow-hidden px-4 pt-32 pb-16 text-center">
+        <div className="relative mx-auto max-w-6xl">
+          <Sticker src={cut["diet-coke"]} rotate={-12} delay={0.6} className="left-[2%] top-[4%] w-20 md:w-32" />
+          <Sticker src={cut["skateboard"]} rotate={10} delay={0.75} className="right-[0%] top-[42%] w-28 md:w-48" />
+          <Sticker src={cut["disco-ball"]} rotate={6} delay={0.9} className="left-[4%] bottom-[2%] w-20 md:w-32" />
+          <Sticker src={cut["lost-patch"]} rotate={-8} delay={1.05} className="right-[6%] -top-[2%] w-28 md:w-48" />
+          <h1 className="font-display text-[15vw] font-black uppercase leading-[0.86] tracking-tighter md:text-[9.5rem]">
+            {words.map((w, i) => (
+              <motion.span key={w} className="block" initial={{ y: 120, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 + i * 0.12 }}>{w}</motion.span>
+            ))}
+          </h1>
+        </div>
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mx-auto mt-8 max-w-lg text-lg text-muted-foreground">
+          Save products and ideas from shopping sites, social apps, photos, or barcodes — then make a shareable wishlist or keep them for inspiration.
+        </motion.p>
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring, delay: 0.8 }} className="mt-8">
+          <Cta big>Claim your username ↗</Cta>
+        </motion.div>
+        <p className="mt-6 text-xs text-muted-foreground">Move your mouse around ✦</p>
+      </section>
+    </CursorTrail>
+  );
+}
+
+const START = [[-260, -220, -30], [260, -260, 25], [-320, 40, 40], [300, 80, -35], [-240, 300, 20], [260, 320, -20]];
+
+function useFly(p: MotionValue<number>, i: number) {
+  const [sx, sy, sr] = START[i % START.length] ?? [0, 0, 0];
+  const a = 0.08 + i * 0.09, b = a + 0.22;
+  return {
+    x: useTransform(p, [a, b], [sx, 0], { clamp: true }),
+    y: useTransform(p, [a, b], [sy, 0], { clamp: true }),
+    rotate: useTransform(p, [a, b], [sr, 0], { clamp: true }),
+    opacity: useTransform(p, [a, a + 0.05], [0, 1], { clamp: true }),
+  };
+}
+
+function PhoneSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const stack = STACKS[0]!;
+  const flies = [useFly(scrollYProgress, 0), useFly(scrollYProgress, 1), useFly(scrollYProgress, 2), useFly(scrollYProgress, 3), useFly(scrollYProgress, 4), useFly(scrollYProgress, 5)];
+  const hint = useTransform(scrollYProgress, [0.75, 0.85], [0, 1]);
+  return (
+    <section ref={ref} className="relative h-[300vh]">
+      <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-6 px-4">
+        <h2 className="text-center font-display text-4xl font-black tracking-tighter md:text-6xl">Your stack, filling up.</h2>
+        <div className="relative h-[600px] w-[310px] rounded-[3rem] border-[10px] border-foreground bg-card pt-3 shadow-[0_40px_120px_-20px_var(--pop-electric)]">
+          <div className="mx-auto mb-3 h-6 w-24 rounded-full bg-foreground" />
+          <div className="h-[calc(100%-2.25rem)] overflow-hidden rounded-b-[2.3rem]">
+            <StackScreen stack={stack} itemStyle={(i) => flies[i] ?? {}} />
+          </div>
+        </div>
+        <motion.p style={{ opacity: hint }} className="text-sm text-muted-foreground">Tap a beanie to open it ↗</motion.p>
       </div>
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-        className="mx-auto mt-8 max-w-lg text-lg text-muted-foreground"
-      >
-        Save products and ideas from shopping sites, social apps, photos, or barcodes — then make a shareable wishlist or keep them for inspiration.
-      </motion.p>
-      <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring, delay: 0.8 }} className="mt-8">
-        <Cta big>Claim your username ↗</Cta>
-      </motion.div>
-      <motion.div style={{ y: phoneY }} className="mt-16">
-        <Phone />
-      </motion.div>
     </section>
   );
 }
 
-function Phone() {
-  const items = [rust, green, blue, bird, lilac, coral];
-  return (
-    <motion.div
-      initial={{ y: 200, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.9 }}
-      className="relative mx-auto w-[320px] rounded-[3rem] border-[10px] border-foreground bg-card p-5 text-left shadow-[0_40px_120px_-20px_var(--pop-pink)]"
-    >
-      <div className="mx-auto mb-4 h-7 w-28 rounded-full bg-foreground" />
-      <div className="flex items-center justify-between text-sm font-semibold">
-        <span>9:41</span>
-        <span className="rounded-full bg-pop-lime px-2 py-0.5 text-xs">6 saved</span>
-      </div>
-      <p className="mt-4 text-2xl font-bold">‹ Beanies</p>
-      <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-        <img src={avatar.url} alt="" className="h-6 w-6 rounded-full" /> Aliva Yakatori · Sep 23
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        {items.map((it, i) => (
-          <motion.div
-            key={it.url}
-            whileHover={{ scale: 1.08, rotate: i % 2 ? 3 : -3 }}
-            whileTap={{ scale: 0.9 }}
-            className="flex aspect-square items-center justify-center rounded-2xl bg-muted p-2"
-          >
-            <img src={it.url} alt="Beanie" className="max-h-full" loading="lazy" />
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
-  );
-}
-
 const BOARD = [
-  { src: rust.url, name: "Rust Beanie", x: "6%", y: "8%", w: "w-28 md:w-36" },
-  { src: lamp.url, name: "Orange Lamp", x: "30%", y: "4%", w: "w-24 md:w-32" },
-  { src: cap.url, name: "Ramblin Cap", x: "58%", y: "6%", w: "w-36 md:w-48" },
-  { src: coffee.url, name: "Coffee Machine", x: "80%", y: "12%", w: "w-24 md:w-32" },
-  { src: bird.url, name: "Bird Beanie", x: "14%", y: "50%", w: "w-28 md:w-36" },
-  { src: samba.url, name: "Samba", x: "40%", y: "44%", w: "w-40 md:w-56" },
-  { src: green.url, name: "Stripe Beanie", x: "72%", y: "52%", w: "w-28 md:w-36" },
-  { src: blue.url, name: "Logo Beanie", x: "46%", y: "76%", w: "w-24 md:w-28" },
-  { src: coral.url, name: "Wave Beanie", x: "84%", y: "74%", w: "w-24 md:w-28" },
+  { src: cut["sprite"], name: "Sprite Can", x: "4%", y: "6%", w: "w-24 md:w-32" },
+  { src: cut["museum-sticker"], name: "Museum Sticker", x: "24%", y: "4%", w: "w-32 md:w-44" },
+  { src: cut["cap-ny"], name: "Yankees Cap", x: "52%", y: "6%", w: "w-28 md:w-36" },
+  { src: cut["guitar"], name: "Guitar", x: "84%", y: "4%", w: "w-16 md:w-24" },
+  { src: cut["beetle"], name: "Beetle", x: "14%", y: "46%", w: "w-20 md:w-28" },
+  { src: cut["converse"], name: "Chuck Taylors", x: "36%", y: "38%", w: "w-32 md:w-44" },
+  { src: cut["perfume"], name: "Tom Ford Oud", x: "64%", y: "44%", w: "w-20 md:w-28" },
+  { src: cut["lemon"], name: "Sticker Lemon", x: "50%", y: "74%", w: "w-20 md:w-24" },
+  { src: cut["one-way"], name: "One Way Sign", x: "74%", y: "76%", w: "w-32 md:w-40" },
 ];
 
 function Board() {
@@ -242,15 +225,15 @@ function Board() {
 }
 
 const STEPS = [
-  { t: "Save", d: "Grab products from any shop, social app, photo or barcode.", img: samba.url, c: "bg-pop-yellow" },
-  { t: "Stack", d: "Sort what you find into boards that look like you.", img: green.url, c: "bg-pop-lime" },
-  { t: "Share", d: "Send a wishlist link or keep it all for inspiration.", img: lamp.url, c: "bg-pop-pink" },
+  { t: "Save", d: "Grab products from any shop, social app, photo or barcode.", imgs: [cut["converse"], cut["sneakers"]], c: "bg-pop-electric text-background" },
+  { t: "Stack", d: "Sort what you find into boards that look like you.", imgs: [cut["cap-ny"], cut["perfume"], cut["football"]], c: "bg-pop-tangerine text-background" },
+  { t: "Share", d: "Send a wishlist link or keep it all for inspiration.", imgs: [cut["diet-coke"], cut["coke-cap"]], c: "bg-pop-forest text-background" },
 ];
 
 function How() {
   return (
     <section className="px-4 py-24">
-      <h2 className="text-center font-display text-6xl uppercase leading-none md:text-8xl">How Stacks works</h2>
+      <h2 className="text-center font-display text-6xl font-black uppercase tracking-tighter leading-none md:text-8xl">How Stacks works</h2>
       <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
         {STEPS.map((s, i) => (
           <motion.div
@@ -262,8 +245,12 @@ function How() {
             whileHover={{ y: -10, rotate: i % 2 ? 1.5 : -1.5 }}
             className={`overflow-hidden rounded-[2rem] ${s.c} p-8`}
           >
-            <img src={s.img} alt="" loading="lazy" className="mx-auto h-48 object-contain drop-shadow-xl" />
-            <h3 className="mt-6 font-display text-5xl uppercase">{s.t}</h3>
+            <div className="relative flex h-48 items-center justify-center">
+              {s.imgs.map((im, k) => (
+                <img key={im} src={im} alt="" loading="lazy" style={{ transform: `translateX(${(k - (s.imgs.length - 1) / 2) * 60}px) rotate(${(k % 2 ? 8 : -8)}deg)`, zIndex: k }} className="absolute h-40 w-auto object-contain drop-shadow-xl" />
+              ))}
+            </div>
+            <h3 className="mt-6 font-display text-5xl font-black uppercase tracking-tighter">{s.t}</h3>
             <p className="mt-2 text-base font-medium">{s.d}</p>
           </motion.div>
         ))}
@@ -273,7 +260,7 @@ function How() {
 }
 
 function Together() {
-  const all = [rust, lamp, blue, cap, bird, samba, green, coffee, lilac, coral];
+  const all = Object.values(cut);
   return (
     <section className="overflow-hidden py-24">
       <motion.h2
@@ -281,13 +268,13 @@ function Together() {
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true }}
         transition={{ type: "spring", stiffness: 90, damping: 14 }}
-        className="px-4 text-center font-display text-[14vw] uppercase leading-[0.88] md:text-[9rem]"
+        className="px-4 text-center font-display text-[13vw] font-black uppercase tracking-tighter leading-[0.88] md:text-[9rem]"
       >
         Everything you find, together.
       </motion.h2>
       <div className="mt-14 flex w-max animate-marquee gap-12">
         {[...all, ...all].map((a, i) => (
-          <img key={i} src={a.url} alt="" loading="lazy" className="h-32 w-auto object-contain md:h-40" />
+          <img key={i} src={a} alt="" loading="lazy" className="h-32 w-auto object-contain md:h-40" />
         ))}
       </div>
       <div className="mt-16 text-center">
@@ -302,6 +289,7 @@ function Index() {
     <main className="min-h-screen bg-background font-sans text-foreground">
       <Nav />
       <Hero />
+      <PhoneSection />
       <Board />
       <How />
       <Together />

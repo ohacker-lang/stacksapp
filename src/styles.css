@@ -168,14 +168,20 @@
   --pop-lime: oklch(0.88 0.23 128);
   --pop-yellow: oklch(0.92 0.19 100);
   --pop-blue: oklch(0.62 0.2 255);
+  --pop-electric: oklch(0.52 0.24 264);
+  --pop-tangerine: oklch(0.7 0.2 45);
+  --pop-forest: oklch(0.45 0.12 155);
 }
 @theme inline {
   --color-pop-pink: var(--pop-pink);
   --color-pop-lime: var(--pop-lime);
   --color-pop-yellow: var(--pop-yellow);
   --color-pop-blue: var(--pop-blue);
-  --font-display: "Anton", Impact, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-pop-electric: var(--pop-electric);
+  --color-pop-tangerine: var(--pop-tangerine);
+  --color-pop-forest: var(--pop-forest);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 }
 @utility gradient-ring {

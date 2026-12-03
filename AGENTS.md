@@ -32,3 +32,5 @@ use the editor.
 ## Project rules
 - Landing page lives in src/routes/index.tsx; animations use framer-motion (springs, drag, scroll reveals) to match the ugly.cash-inspired feel.
 - Product cutouts and logo are Lovable Assets pointers in src/assets; waitlist CTA links to the existing stacks.spot/waitlist (no backend yet).
+- Product cutouts live in src/assets/cutouts and are loaded via import.meta.glob in src/lib/stacks.ts; example stack data lives there too (shared by / and /explore).
+- Fonts use the system SF Pro stack with Inter fallback (SF Pro can't be web-hosted).
