@@ -34,3 +34,5 @@ use the editor.
 - Product cutouts and logo are Lovable Assets pointers in src/assets; waitlist CTA links to the existing stacks.spot/waitlist (no backend yet).
 - Product cutouts live in src/assets/cutouts and are loaded via import.meta.glob in src/lib/stacks.ts; example stack data lives there too (shared by / and /explore).
 - Fonts use the system SF Pro stack with Inter fallback (SF Pro can't be web-hosted).
+- /waitlist proxies to the old stacks.spot waitlist API via server functions (src/lib/waitlist.functions.ts) so signups land in the existing list.
+- Legal pages (privacy, terms, affiliate, privacy-choices, security, support) render HTML copied from stacks.spot, stored in src/lib/legal-content.json.

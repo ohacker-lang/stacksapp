@@ -1,6 +1,12 @@
 import { AnimatePresence, motion, type MotionValue } from "framer-motion";
 import { useState } from "react";
-import type { Stack, Item } from "@/lib/stacks";
+import type { Stack, Item, Profile } from "@/lib/stacks";
+
+export function Avatar({ p, className = "h-7 w-7" }: { p: Profile; className?: string }) {
+  return p.avatar
+    ? <img src={p.avatar} alt="" className={`${className} shrink-0 rounded-full object-cover`} />
+    : <span style={{ background: p.color }} className={`${className} flex shrink-0 items-center justify-center rounded-full text-[0.7em] font-black text-foreground`}>{p.name.split(" ").map((w) => w[0]).join("")}</span>;
+}
 
 export function ItemView({ item, stack, onBack }: { item: Item; stack: Stack; onBack: () => void }) {
   return (
@@ -20,14 +26,14 @@ export function ItemView({ item, stack, onBack }: { item: Item; stack: Stack; on
   );
 }
 
-export function StackScreen({ stack, itemStyle }: { stack: Stack; itemStyle?: (i: number) => { x?: MotionValue<number>; y?: MotionValue<number>; rotate?: MotionValue<number>; opacity?: MotionValue<number> } }) {
-  const [open, setOpen] = useState<Item | null>(null);
+export function StackScreen({ stack, itemStyle, initial = null }: { stack: Stack; initial?: Item | null; itemStyle?: (i: number) => { x?: MotionValue<number>; y?: MotionValue<number>; rotate?: MotionValue<number>; opacity?: MotionValue<number> } }) {
+  const [open, setOpen] = useState<Item | null>(initial);
   return (
-    <div className="relative h-full overflow-hidden text-left">
+    <div className="relative h-full overflow-y-auto overflow-x-hidden pb-6 text-left">
       <div className="px-4">
         <h2 className="text-4xl font-black tracking-tighter">{stack.title}</h2>
         <div className="mt-2 flex items-center justify-between border-b border-border pb-3">
-          <span className="flex min-w-0 items-center gap-2 text-xs"><img src={stack.avatar} alt="" className="h-7 w-7 shrink-0 rounded-full" />{stack.owner}</span>
+          <span className="flex min-w-0 items-center gap-2 text-xs"><Avatar p={stack.owner} />{stack.owner.name}</span>
           <span className="text-right text-[10px] leading-tight text-muted-foreground">Last update<br />{stack.updated}</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">

@@ -1,14 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { MotionValue } from "framer-motion";
 import logo from "@/assets/stacks-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
-import { cut, STACKS } from "@/lib/stacks";
+import { cut, cutList, shuffle, STACKS } from "@/lib/stacks";
+import { SiteFooter, AppStoreCta } from "@/components/SiteFooter";
+
+const MotionLink = motion.create(Link);
+
+function useShuffled(n: number, seed: string[]) {
+  const [list, setList] = useState(seed.slice(0, n));
+  useEffect(() => setList(shuffle(cutList).slice(0, n)), [n]);
+  return list;
+}
 import { StackScreen } from "@/components/StackScreen";
 import { CursorTrail } from "@/components/CursorTrail";
 
-const WAITLIST = "https://stacks.spot/waitlist";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,8 +36,8 @@ const spring = { type: "spring" as const, stiffness: 400, damping: 18 };
 
 function Cta({ children, big }: { children: React.ReactNode; big?: boolean }) {
   return (
-    <motion.a
-      href={WAITLIST}
+    <MotionLink
+      to="/waitlist"
       whileHover={{ scale: 1.04 }}
       whileTap={{ scale: 0.92 }}
       transition={spring}
@@ -38,7 +46,7 @@ function Cta({ children, big }: { children: React.ReactNode; big?: boolean }) {
       <span className={`flex items-center gap-2 rounded-full bg-background font-semibold text-foreground ${big ? "px-8 py-4" : "px-4 py-2"}`}>
         {children}
       </span>
-    </motion.a>
+    </MotionLink>
   );
 }
 
@@ -80,15 +88,16 @@ function Sticker({ src, className, rotate, delay }: { src: string; className: st
 }
 
 function Hero() {
+  const st = useShuffled(4, [cut["diet-coke"], cut["skateboard"], cut["disco-ball"], cut["lost-patch"]]);
   const words = ["SAVE WHAT", "CATCHES", "YOUR EYE."];
   return (
     <CursorTrail>
       <section className="relative overflow-hidden px-4 pt-32 pb-16 text-center">
         <div className="relative mx-auto max-w-6xl">
-          <Sticker src={cut["diet-coke"]} rotate={-12} delay={0.6} className="left-[2%] top-[4%] w-20 md:w-32" />
-          <Sticker src={cut["skateboard"]} rotate={10} delay={0.75} className="right-[0%] top-[42%] w-28 md:w-48" />
-          <Sticker src={cut["disco-ball"]} rotate={6} delay={0.9} className="left-[4%] bottom-[2%] w-20 md:w-32" />
-          <Sticker src={cut["lost-patch"]} rotate={-8} delay={1.05} className="right-[6%] -top-[2%] w-28 md:w-48" />
+          <Sticker key={st[0]} src={st[0]!} rotate={-12} delay={0.6} className="left-[2%] top-[4%] w-20 md:w-32" />
+          <Sticker key={st[1]} src={st[1]!} rotate={10} delay={0.75} className="right-[0%] top-[42%] w-28 md:w-48" />
+          <Sticker key={st[2]} src={st[2]!} rotate={6} delay={0.9} className="left-[4%] bottom-[2%] w-20 md:w-32" />
+          <Sticker key={st[3]} src={st[3]!} rotate={-8} delay={1.05} className="right-[6%] -top-[2%] w-28 md:w-48" />
           <h1 className="font-display text-[15vw] font-black uppercase leading-[0.86] tracking-tighter md:text-[9.5rem]">
             {words.map((w, i) => (
               <motion.span key={w} className="block" initial={{ y: 120, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -156,6 +165,7 @@ const BOARD = [
 ];
 
 function Board() {
+  const imgs = useShuffled(BOARD.length, BOARD.map((b) => b.src));
   const [stack, setStack] = useState<string[]>([]);
   const toggle = (n: string) => setStack((s) => (s.includes(n) ? s.filter((x) => x !== n) : [...s, n]));
   return (
@@ -182,7 +192,7 @@ function Board() {
                 className="absolute cursor-grab"
               >
                 <motion.img
-                  src={b.src}
+                  src={imgs[i] ?? b.src}
                   alt=""
                   draggable={false}
                   animate={{ y: [0, -8, 0] }}
@@ -260,7 +270,7 @@ function How() {
 }
 
 function Together() {
-  const all = Object.values(cut);
+  const all = useShuffled(cutList.length, cutList);
   return (
     <section className="overflow-hidden py-24">
       <motion.h2
@@ -293,10 +303,8 @@ function Index() {
       <Board />
       <How />
       <Together />
-      <footer className="flex flex-col items-center gap-3 border-t border-border px-4 py-10 text-sm text-muted-foreground md:flex-row md:justify-between">
-        <span className="font-display text-2xl uppercase text-foreground">Stacks</span>
-        <span>© {new Date().getFullYear()} Stacks. Save what catches your eye.</span>
-      </footer>
+      <AppStoreCta />
+      <SiteFooter />
     </main>
   );
 }
