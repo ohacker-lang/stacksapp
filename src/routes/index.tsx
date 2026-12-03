@@ -6,6 +6,7 @@ import logo from "@/assets/stacks-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { cut, cutList, shuffle, STACKS } from "@/lib/stacks";
 import { SiteFooter, AppStoreCta } from "@/components/SiteFooter";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const MotionLink = motion.create(Link);
 
@@ -92,26 +93,26 @@ function Hero() {
   const words = ["SAVE WHAT", "CATCHES", "YOUR EYE."];
   return (
     <CursorTrail>
-      <section className="relative overflow-hidden px-4 pt-32 pb-16 text-center">
+      <section className="relative overflow-hidden px-4 pt-28 pb-0 text-center md:pt-32 md:pb-16">
         <div className="relative mx-auto max-w-6xl">
-          <Sticker key={st[0]} src={st[0]!} rotate={-12} delay={0.6} className="left-[2%] top-[4%] w-20 md:w-32" />
-          <Sticker key={st[1]} src={st[1]!} rotate={10} delay={0.75} className="right-[0%] top-[42%] w-28 md:w-48" />
-          <Sticker key={st[2]} src={st[2]!} rotate={6} delay={0.9} className="left-[4%] bottom-[2%] w-20 md:w-32" />
-          <Sticker key={st[3]} src={st[3]!} rotate={-8} delay={1.05} className="right-[6%] -top-[2%] w-28 md:w-48" />
-          <h1 className="font-display text-[15vw] font-black uppercase leading-[0.86] tracking-tighter md:text-[9.5rem]">
+          <Sticker key={st[0]} src={st[0]!} rotate={-12} delay={0.6} className="left-[-2%] top-[2%] w-12 md:left-[2%] md:top-[4%] md:w-32" />
+          <Sticker key={st[1]} src={st[1]!} rotate={10} delay={0.75} className="right-[-3%] top-[48%] w-16 md:right-[0%] md:top-[42%] md:w-48" />
+          <Sticker key={st[2]} src={st[2]!} rotate={6} delay={0.9} className="left-[0%] bottom-[-14%] w-12 md:left-[4%] md:bottom-[2%] md:w-32" />
+          <Sticker key={st[3]} src={st[3]!} rotate={-8} delay={1.05} className="right-[1%] -top-[8%] w-14 md:right-[6%] md:-top-[2%] md:w-48" />
+          <h1 className="relative z-30 font-display text-[15vw] font-black uppercase leading-[0.86] tracking-tighter md:text-[9.5rem]">
             {words.map((w, i) => (
               <motion.span key={w} className="block" initial={{ y: 120, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }}
                 transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 + i * 0.12 }}>{w}</motion.span>
             ))}
           </h1>
         </div>
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mx-auto mt-8 max-w-lg text-lg text-muted-foreground">
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mx-auto mt-8 hidden max-w-lg text-lg text-muted-foreground md:block">
           Save things from anywhere and make them into a shareable wishlist, or just keep them for inspo.
         </motion.p>
-        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring, delay: 0.8 }} className="mt-8">
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...spring, delay: 0.8 }} className="mt-8 hidden md:block">
           <Cta big>Claim your username ↗</Cta>
         </motion.div>
-        <p className="mt-6 text-xs text-muted-foreground">Move your mouse around ✦</p>
+        <p className="mt-6 hidden text-xs text-muted-foreground md:block">Move your mouse around ✦</p>
       </section>
     </CursorTrail>
   );
@@ -132,21 +133,22 @@ function useFly(p: MotionValue<number>, i: number) {
 
 function PhoneSection() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const isMobile = useIsMobile();
+  const { scrollYProgress } = useScroll({ target: ref, offset: isMobile ? ["start end", "end end"] : ["start start", "end end"] });
   const stack = STACKS[0]!;
   const flies = [useFly(scrollYProgress, 0), useFly(scrollYProgress, 1), useFly(scrollYProgress, 2), useFly(scrollYProgress, 3), useFly(scrollYProgress, 4), useFly(scrollYProgress, 5)];
   const hint = useTransform(scrollYProgress, [0.75, 0.85], [0, 1]);
   return (
     <section ref={ref} className="relative h-[300vh]">
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-6 px-4">
-        <h2 className="text-center font-display text-4xl font-black tracking-tighter md:text-6xl">Your stack, filling up.</h2>
+      <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-0 px-4 md:gap-6">
+        <h2 className="hidden text-center font-display text-4xl font-black tracking-tighter md:block md:text-6xl">Your stack, filling up.</h2>
         <div className="relative h-[600px] w-[310px] rounded-[3rem] border-[10px] border-foreground bg-card pt-3 shadow-[0_40px_120px_-20px_var(--pop-electric)]">
           <div className="mx-auto mb-3 h-6 w-24 rounded-full bg-foreground" />
           <div className="h-[calc(100%-2.25rem)] overflow-hidden rounded-b-[2.3rem]">
             <StackScreen stack={stack} itemStyle={(i) => flies[i] ?? {}} />
           </div>
         </div>
-        <motion.p style={{ opacity: hint }} className="text-sm text-muted-foreground">Tap a beanie to open it ↗</motion.p>
+        <motion.p style={{ opacity: hint }} className="hidden text-sm text-muted-foreground md:block">Tap a beanie to open it ↗</motion.p>
       </div>
     </section>
   );
